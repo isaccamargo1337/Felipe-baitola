@@ -36,12 +36,12 @@ jobs:
           set -euo pipefail
           echo "Arquivos na raiz do repositorio:"
           ls -la
-          ZIP_FILE=Starley-Brush-Lab-0.1.zip
+          ZIP_FILE=Starley-Brush-Lab-0.1.1.zip
           if [ ! -f "$ZIP_FILE" ]; then
             shopt -s nullglob
-            matches=(Starley-Brush-Lab-0.1*.zip)
+            matches=(Starley-Brush-Lab-0.1.1*.zip)
             if [ "${#matches[@]}" -ne 1 ]; then
-              echo '::error::Envie o ZIP da versao 0.1 para a raiz do repositorio. Se houver copias duplicadas, mantenha apenas uma ou use o nome original.'
+              echo '::error::Envie o ZIP da versao 0.1.1 para a raiz do repositorio. Se houver copias duplicadas, mantenha apenas uma ou use o nome original.'
               exit 1
             fi
             ZIP_FILE="${matches[0]}"
@@ -78,11 +78,11 @@ jobs:
           fi
 
       - name: Nomear APK
-        run: cp "$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk" Starley-Brush-Lab-0.1.apk
+        run: cp "$PROJECT_DIR/app/build/outputs/apk/debug/app-debug.apk" Starley-Brush-Lab-0.1.1.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: Starley-Brush-Lab-APK
-          path: Starley-Brush-Lab-0.1.apk
+          path: Starley-Brush-Lab-0.1.1.apk
           if-no-files-found: error
           
